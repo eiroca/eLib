@@ -52,8 +52,6 @@ package eLibRXPackage;
 requires
   rtl,
   vcl,
-  dbrtl,
-  bdertl,
   RtmRxCtl160;
 
 contains
