@@ -146,16 +146,17 @@ type
   EHashListException = class(Exception);
 
 type
-  TCompareFunc = function(const l, r: string): Integer;
-  THashFunc = function(const s: string): Integer;
+  TCompareFunc = function(const l, r: string): integer;
+  THashFunc = function(const s: string): integer;
 
   { iterate func returns false to terminate iteration }
-  TIterateFunc = function(AUserData: Pointer; const AStr: string; var APtr: Pointer): Boolean;
+  TIterateFunc = function(AUserData: Pointer; const AStr: string; var APtr: Pointer): boolean;
 
-  TIterateMethod = function(AUserData: Pointer; const AStr: string; var APtr: Pointer): Boolean of object;
+  TIterateMethod = function(AUserData: Pointer; const AStr: string; var APtr: Pointer): boolean of object;
 
   PPHashNode = ^PHashNode;
   PHashNode = ^THashNode;
+
   THashNode = record
     Str: string;
     Ptr: Pointer;
@@ -175,18 +176,18 @@ type
 }
   THashList = class
   public
-    constructor Create(AHashSize: Integer; ACompareFunc: TCompareFunc; AHashFunc: THashFunc);
+    constructor Create(AHashSize: integer; ACompareFunc: TCompareFunc; AHashFunc: THashFunc);
     destructor Destroy; override;
   private
     FHashFunc: THashFunc;
     FCompareFunc: TCompareFunc;
-    FHashSize: Integer;
-    FCount: Integer;
+    FHashSize: integer;
+    FCount: integer;
     FList: PHashArray;
-    FLeftDelete: Boolean;
+    FLeftDelete: boolean;
 
     { private methods }
-    procedure SetHashSize(AHashSize: Integer);
+    procedure SetHashSize(AHashSize: integer);
   protected
     {
       helper methods
@@ -195,8 +196,8 @@ type
       or, if s isn't in the hash, a pointer to the location where the
       node will have to be added to be consistent with the structure }
     function FindNode(const s: string): PPHashNode;
-    function IterateNode(ANode: PHashNode; AUserData: Pointer; AIterateFunc: TIterateFunc): Boolean;
-    function IterateMethodNode(ANode: PHashNode; AUserData: Pointer; AIterateMethod: TIterateMethod): Boolean;
+    function IterateNode(ANode: PHashNode; AUserData: Pointer; AIterateFunc: TIterateFunc): boolean;
+    function IterateMethodNode(ANode: PHashNode; AUserData: Pointer; AIterateMethod: TIterateMethod): boolean;
 
     // !!! NB: this function iterates NODES NOT DATA !!!
     procedure NodeIterate(ANode: PPHashNode; AUserData: Pointer; AIterateFunc: TNodeIterateFunc);
@@ -221,47 +222,47 @@ type
     function Remove(const s: string): Pointer;
     procedure Iterate(AUserData: Pointer; AIterateFunc: TIterateFunc);
     procedure IterateMethod(AUserData: Pointer; AIterateMethod: TIterateMethod);
-    function Has(const s: string): Boolean;
-    function Find(const s: string; var p{: Pointer}): Boolean;
-    function FindData(const p{: Pointer}; var s: string): Boolean;
+    function Has(const s: string): boolean;
+    function Find(const s: string; var p{: Pointer}): boolean;
+    function FindData(const p{: Pointer}; var s: string): boolean;
 
     procedure Clear;
 
     { properties }
-    property Count: Integer read FCount;
+    property Count: integer read FCount;
     property Data[const s: string]: Pointer read GetData write SetData; default;
   end;
 
-{ str=case sensitive, text=case insensitive }
+  { str=case sensitive, text=case insensitive }
 
-function StrHash(const s: string): Integer;
-function TextHash(const s: string): Integer;
+function StrHash(const s: string): integer;
+function TextHash(const s: string): integer;
 
-function StrCompare(const l, r: string): Integer;
-function TextCompare(const l, r: string): Integer;
+function StrCompare(const l, r: string): integer;
+function TextCompare(const l, r: string): integer;
 
 { iterators }
-function Iterate_FreeObjects(AUserData: Pointer; const AStr: string; var AData: Pointer): Boolean;
-function Iterate_Dispose(AUserData: Pointer; const AStr: string; var AData: Pointer): Boolean;
-function Iterate_FreeMem(AUserData: Pointer; const AStr: string; var AData: Pointer): Boolean;
+function Iterate_FreeObjects(AUserData: Pointer; const AStr: string; var AData: Pointer): boolean;
+function Iterate_Dispose(AUserData: Pointer; const AStr: string; var AData: Pointer): boolean;
+function Iterate_FreeMem(AUserData: Pointer; const AStr: string; var AData: Pointer): boolean;
 
 implementation
 
-function Iterate_FreeObjects(AUserData: Pointer; const AStr: string; var AData: Pointer): Boolean;
+function Iterate_FreeObjects(AUserData: Pointer; const AStr: string; var AData: Pointer): boolean;
 begin
   TObject(AData).Free;
   AData := nil;
   Result := True;
 end;
 
-function Iterate_Dispose(AUserData: Pointer; const AStr: string; var AData: Pointer): Boolean;
+function Iterate_Dispose(AUserData: Pointer; const AStr: string; var AData: Pointer): boolean;
 begin
   Dispose(AData);
   AData := nil;
   Result := True;
 end;
 
-function Iterate_FreeMem(AUserData: Pointer; const AStr: string; var AData: Pointer): Boolean;
+function Iterate_FreeMem(AUserData: Pointer; const AStr: string; var AData: Pointer): boolean;
 begin
   FreeMem(AData);
   AData := nil;
@@ -269,7 +270,7 @@ begin
 end;
 
 const
-  Hash_Table: array[AnsiChar] of Integer = (
+  Hash_Table: array[ansichar] of integer = (
     $4CBF5B63, $2A009AF6, $31A262D3, $65BCFC21, $5FC274A9, $1C483154, $7980CAA8, $694F5B4F,
     $5422088F, $7998ACD2, $17B02C1F, $2A2D1A9D, $598AFD15, $06EA8B70, $7602FD34, $6E4A880B,
     $35FAD83C, $0B496B2E, $652B53EA, $4C7A1199, $4C45C001, $08720A0C, $2FD0E641, $63DA4547,
@@ -302,12 +303,12 @@ const
     $6789D05F, $1C26D3E2, $491B2F6E, $69796B2D, $7412CFE5, $2AC4E980, $32471385, $69A0379B,
     $49AD860B, $7DE6103E, $0FD6CD3B, $56E0B029, $5E8918D1, $640E061C, $48551290, $67C862D7,
     $30A14E38, $553FA91A, $1E483987, $5D4EFDA5, $2A848C3E, $02DAF738, $7788381C, $3F844E93
-  );
+    );
 
-function StrHash(const s: string): Integer;
+function StrHash(const s: string): integer;
 var
-  i: Integer;
-  p: PChar;
+  i: integer;
+  p: pchar;
 begin
   // comp.compilers
   //hash  =  (hash ^ current_character) + ((hash<<26)+(hash>>6));
@@ -317,40 +318,41 @@ begin
   p := PChar(s);
   i := Length(s);
 
-  if i > 0 then
+  if i > 0 then begin
     repeat
       Result := (Result xor Ord(p^)) + ((Result shl 26) + (Result shr 6));
       Inc(p);
       Dec(i);
     until i = 0;
+  end;
 
   { |Result| }
   Result := Result and $7FFFFFFF;
-// orig
-//  Result := 0;
-//  p := PChar(s);
-//
-//  i := Length(s);
-//  if i > 0 then
-//    repeat
-//      Result := Result xor Hash_Table[p^];
-//      Inc(Result);
-//      Inc(p);
-//      Dec(i);
-//    until i = 0;
+  // orig
+  //  Result := 0;
+  //  p := PChar(s);
+
+  //  i := Length(s);
+  //  if i > 0 then
+  //    repeat
+  //      Result := Result xor Hash_Table[p^];
+  //      Inc(Result);
+  //      Inc(p);
+  //      Dec(i);
+  //    until i = 0;
 end;
 
-function TextHash(const s: string): Integer;
+function TextHash(const s: string): integer;
 begin
   Result := StrHash(LowerCase(s));
 end;
 
-function StrCompare(const l, r: string): Integer;
+function StrCompare(const l, r: string): integer;
 begin
   Result := CompareStr(l, r);
 end;
 
-function TextCompare(const l, r: string): Integer;
+function TextCompare(const l, r: string): integer;
 begin
   Result := CompareText(l, r);
 end;
@@ -360,18 +362,25 @@ end;
   THashList
   ======================================================================
 }
-constructor THashList.Create(AHashSize: Integer; ACompareFunc: TCompareFunc; AHashFunc: THashFunc);
+constructor THashList.Create(AHashSize: integer; ACompareFunc: TCompareFunc; AHashFunc: THashFunc);
 begin
+  if AHashSize <= 0 then begin
+    raise EHashListException.CreateFmt('Invalid hash size: %d', [AHashSize]);
+  end;
   SetHashSize(AHashSize);
-  if not Assigned(AHashFunc) then
-    FHashFunc := StrHash
-  else
+  if not Assigned(AHashFunc) then begin
+    FHashFunc := StrHash;
+  end
+  else begin
     FHashFunc := AHashFunc;
+  end;
 
-  if not Assigned(ACompareFunc) then
-    FCompareFunc := StrCompare
-  else
+  if not Assigned(ACompareFunc) then begin
+    FCompareFunc := StrCompare;
+  end
+  else begin
     FCompareFunc := ACompareFunc;
+  end;
 end;
 
 destructor THashList.Destroy;
@@ -384,7 +393,7 @@ end;
 {
   private methods
 }
-procedure THashList.SetHashSize(AHashSize: Integer);
+procedure THashList.SetHashSize(AHashSize: integer);
 begin
   if FHashSize <> AHashSize then begin
     ReallocMem(FList, AHashSize * SizeOf(FList^[0]));
@@ -398,74 +407,89 @@ end;
 }
 function THashList.FindNode(const s: string): PPHashNode;
 var
-  i, r: Integer;
+  i, r: integer;
   ppn: PPHashNode;
 begin
   { we start at the node offset by s in the hash list }
   i := FHashFunc(s) mod FHashSize;
+  if i < 0 then begin
+    Inc(i, FHashSize);
+  end;
 
   ppn := @FList^[i];
 
-  if ppn^ <> nil then
+  if ppn^ <> nil then begin
     while True do begin
       r := FCompareFunc(s, ppn^^.Str);
 
       { left, then right, then match }
-      if r < 0 then
-        ppn := @ppn^^.Left
-      else if r > 0 then
-        ppn := @ppn^^.Right
-      else
+      if r < 0 then begin
+        ppn := @ppn^^.Left;
+      end
+      else if r > 0 then begin
+        ppn := @ppn^^.Right;
+      end
+      else begin
         Break;
+      end;
 
       { check for empty position after drilling left or right }
-      if ppn^ = nil then
+      if ppn^ = nil then begin
         Break;
+      end;
     end;
+  end;
 
   Result := ppn;
 end;
 
-function THashList.IterateNode(ANode: PHashNode; AUserData: Pointer;
-  AIterateFunc: TIterateFunc): Boolean;
+function THashList.IterateNode(ANode: PHashNode; AUserData: Pointer; AIterateFunc: TIterateFunc): boolean;
 begin
   if ANode <> nil then begin
     Result := AIterateFunc(AUserData, ANode^.Str, ANode^.Ptr);
-    if not Result then
+    if not Result then begin
       Exit;
+    end;
 
     Result := IterateNode(ANode^.Left, AUserData, AIterateFunc);
-    if not Result then
+    if not Result then begin
       Exit;
+    end;
 
     Result := IterateNode(ANode^.Right, AUserData, AIterateFunc);
-    if not Result then
+    if not Result then begin
       Exit;
-  end else
+    end;
+  end
+  else begin
     Result := True;
+  end;
 end;
 
-function THashList.IterateMethodNode(ANode: PHashNode; AUserData: Pointer;
-  AIterateMethod: TIterateMethod): Boolean;
+function THashList.IterateMethodNode(ANode: PHashNode; AUserData: Pointer; AIterateMethod: TIterateMethod): boolean;
 begin
   if ANode <> nil then begin
     Result := AIterateMethod(AUserData, ANode^.Str, ANode^.Ptr);
-    if not Result then
+    if not Result then begin
       Exit;
+    end;
 
     Result := IterateMethodNode(ANode^.Left, AUserData, AIterateMethod);
-    if not Result then
+    if not Result then begin
       Exit;
+    end;
 
     Result := IterateMethodNode(ANode^.Right, AUserData, AIterateMethod);
-    if not Result then
+    if not Result then begin
       Exit;
-  end else
+    end;
+  end
+  else begin
     Result := True;
+  end;
 end;
 
-procedure THashList.NodeIterate(ANode: PPHashNode; AUserData: Pointer;
-  AIterateFunc: TNodeIterateFunc);
+procedure THashList.NodeIterate(ANode: PPHashNode; AUserData: Pointer; AIterateFunc: TNodeIterateFunc);
 begin
   if ANode^ <> nil then begin
     AIterateFunc(AUserData, ANode);
@@ -489,8 +513,9 @@ begin
   t := q;
 
   if FLeftDelete then begin
-    if t^.Right = nil then
-      q := t^.Left
+    if t^.Right = nil then begin
+      q := t^.Left;
+    end
     else begin
       r := t^.Right;
       if r^.Left = nil then begin
@@ -499,22 +524,24 @@ begin
       end
       else begin
         s := r^.Left;
-        if s^.Left <> nil then
+        if s^.Left <> nil then begin
           repeat
             r := s;
             s := r^.Left;
           until s^.Left = nil;
+        end;
         { now, s = symmetric successor of q }
         s^.Left := t^.Left;
-        r^.Left :=  s^.Right;
+        r^.Left := s^.Right;
         s^.Right := t^.Right;
         q := s;
       end;
     end;
   end
   else begin
-    if t^.Left = nil then
-      q := t^.Right
+    if t^.Left = nil then begin
+      q := t^.Right;
+    end
     else begin
       r := t^.Left;
       if r^.Right = nil then begin
@@ -523,11 +550,12 @@ begin
       end
       else begin
         s := r^.Right;
-        if s^.Right <> nil then
+        if s^.Right <> nil then begin
           repeat
             r := s;
             s := r^.Right;
           until s^.Right = nil;
+        end;
         { now, s = symmetric predecessor of q }
         s^.Right := t^.Right;
         r^.Right := s^.Left;
@@ -549,10 +577,12 @@ procedure THashList.DeleteNodes(var q: PHashNode);
 begin
   { ? use tail recursion? - Normal recursion is easier to understand;
     We're not in a tearing hurry here... }
-  if q^.Left <> nil then
+  if q^.Left <> nil then begin
     DeleteNodes(q^.Left);
-  if q^.Right <> nil then
+  end;
+  if q^.Right <> nil then begin
     DeleteNodes(q^.Right);
+  end;
   FreeNode(q);
   q := nil;
 end;
@@ -578,10 +608,12 @@ var
 begin
   ppn := FindNode(s);
 
-  if ppn^ <> nil then
-    Result := ppn^^.Ptr
-  else
+  if ppn^ <> nil then begin
+    Result := ppn^^.Ptr;
+  end
+  else begin
     Result := nil;
+  end;
 end;
 
 procedure THashList.SetData(const s: string; p: Pointer);
@@ -590,8 +622,9 @@ var
 begin
   ppn := FindNode(s);
 
-  if ppn^ <> nil then
-    ppn^^.Ptr := p
+  if ppn^ <> nil then begin
+    ppn^^.Ptr := p;
+  end
   else begin
     { add }
     ppn^ := AllocNode;
@@ -619,18 +652,22 @@ begin
     Inc(FCount);
     ppn^^.Str := s;
     ppn^^.Ptr := Pointer(p);
-  end else
+  end
+  else begin
     raise EHashListException.CreateFmt('Duplicate hash list entry: %s', [s]);
+  end;
 end;
 
 type
   PListNode = ^TListNode;
+
   TListNode = record
     Next: PListNode;
     NodeLoc: PPHashNode;
   end;
 
   PDataParam = ^TDataParam;
+
   TDataParam = record
     Head: PListNode;
     Data: Pointer;
@@ -652,14 +689,15 @@ end;
 procedure THashList.RemoveData(const p{: Pointer});
 var
   dp: TDataParam;
-  i: Integer;
+  i: integer;
   n, t: PListNode;
 begin
   dp.Data := Pointer(p);
   dp.Head := nil;
 
-  for i := 0 to FHashSize - 1 do
+  for i := 0 to FHashSize - 1 do begin
     NodeIterate(@FList^[i], @dp, NodeIterate_BuildDataList);
+  end;
 
   n := dp.Head;
   while n <> nil do begin
@@ -680,30 +718,34 @@ begin
     Result := ppn^^.Ptr;
     DeleteNode(ppn^);
   end
-  else
+  else begin
     raise EHashListException.CreateFmt('Tried to remove invalid node: %s', [s]);
+  end;
 end;
 
-procedure THashList.IterateMethod(AUserData: Pointer;
-  AIterateMethod: TIterateMethod);
+procedure THashList.IterateMethod(AUserData: Pointer; AIterateMethod: TIterateMethod);
 var
-  i: Integer;
+  i: integer;
 begin
-  for i := 0 to FHashSize - 1 do
-    if not IterateMethodNode(FList^[i], AUserData, AIterateMethod) then
+  for i := 0 to FHashSize - 1 do begin
+    if not IterateMethodNode(FList^[i], AUserData, AIterateMethod) then begin
       Break;
+    end;
+  end;
 end;
 
 procedure THashList.Iterate(AUserData: Pointer; AIterateFunc: TIterateFunc);
 var
-  i: Integer;
+  i: integer;
 begin
-  for i := 0 to FHashSize - 1 do
-    if not IterateNode(FList^[i], AUserData, AIterateFunc) then
+  for i := 0 to FHashSize - 1 do begin
+    if not IterateNode(FList^[i], AUserData, AIterateFunc) then begin
       Break;
+    end;
+  end;
 end;
 
-function THashList.Has(const s: string): Boolean;
+function THashList.Has(const s: string): boolean;
 var
   ppn: PPHashNode;
 begin
@@ -711,35 +753,38 @@ begin
   Result := ppn^ <> nil;
 end;
 
-function THashList.Find(const s: string; var p{: Pointer}): Boolean;
+function THashList.Find(const s: string; var p{: Pointer}): boolean;
 var
   ppn: PPHashNode;
 begin
   ppn := FindNode(s);
   Result := ppn^ <> nil;
-  if Result then
+  if Result then begin
     Pointer(p) := ppn^^.Ptr;
+  end;
 end;
 
 type
   PFindDataResult = ^TFindDataResult;
+
   TFindDataResult = record
-    Found: Boolean;
+    Found: boolean;
     ValueToFind: Pointer;
     Key: string;
   end;
 
-function Iterate_FindData(AUserData: Pointer; const AStr: string; var APtr: Pointer): Boolean;
+function Iterate_FindData(AUserData: Pointer; const AStr: string; var APtr: Pointer): boolean;
 var
   pfdr: PFindDataResult absolute AUserData;
 begin
   pfdr^.Found := (APtr = pfdr^.ValueToFind);
   Result := not pfdr^.Found;
-  if pfdr^.Found then
+  if pfdr^.Found then begin
     pfdr^.Key := AStr;
+  end;
 end;
 
-function THashList.FindData(const p{: Pointer}; var s: string): Boolean;
+function THashList.FindData(const p{: Pointer}; var s: string): boolean;
 var
   pfdr: PFindDataResult;
 begin
@@ -749,8 +794,9 @@ begin
     pfdr^.ValueToFind := Pointer(p);
     Iterate(pfdr, Iterate_FindData);
     Result := pfdr^.Found;
-    if Result then
+    if Result then begin
       s := pfdr^.Key;
+    end;
   finally
     Dispose(pfdr);
   end;
@@ -758,16 +804,16 @@ end;
 
 procedure THashList.Clear;
 var
-  i: Integer;
+  i: integer;
   ppn: PPHashNode;
 begin
   for i := 0 to FHashSize - 1 do begin
     ppn := @FList^[i];
-    if ppn^ <> nil then
+    if ppn^ <> nil then begin
       DeleteNodes(ppn^);
+    end;
   end;
   FCount := 0;
 end;
 
 end.
-

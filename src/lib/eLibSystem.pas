@@ -25,28 +25,28 @@ unit eLibSystem;
 
 interface
 
-function  Execute(const Action, aFile, aParam: string): boolean;
+function Execute(const Action, aFile, aParam: string): boolean;
 
 implementation
 
 uses
-{$IFDEF FPC}
+  {$IFDEF FPC}
   Process
-{$ELSE}
+  {$ELSE}
   Windows, ShellAPI
-{$ENDIF}
-;
+  {$ENDIF}
+  ;
 
 function Execute(const Action, aFile, aParam: string): boolean;
-{$IFDEF FPC}
+  {$IFDEF FPC}
 var
   s : ansistring;
-{$ENDIF}
+  {$ENDIF}
 begin
   {$IFDEF FPC}
-    RunCommand(Action, [aFile, aParam], s);
+    Result:= RunCommand(Action, [aFile, aParam], s);
   {$ELSE}
-    Result:= ShellExecute(0, PChar(Action), PChar(AFile), PChar(aParam), nil, SW_SHOWNORMAL) > 32;
+  Result := ShellExecute(0, PChar(Action), PChar(AFile), PChar(aParam), nil, SW_SHOWNORMAL) > 32;
   {$ENDIF}
 end;
 

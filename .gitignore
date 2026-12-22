@@ -75,3 +75,6 @@ modules/
 #Windows
 *.bak
 **/Thumbs.db
+/package/FPC/eLib
+/test/lib/lib
+test/lib/eLibLibTests

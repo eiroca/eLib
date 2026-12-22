@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectSession>
+    <Version Value="12"/>
+    <BuildModes Active="Default"/>
+    <Units Count="19">
+      <Unit0>
+        <Filename Value="eLibLibTests.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <CursorPos X="62" Y="10"/>
+        <UsageCount Value="22"/>
+        <Loaded Value="True"/>
+      </Unit0>
+      <Unit1>
+        <Filename Value="src/TestLibCore.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="109"/>
+        <CursorPos Y="20"/>
+        <UsageCount Value="20"/>
+      </Unit1>
+      <Unit2>
+        <Filename Value="src/TestLibHashList.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos Y="20"/>
+        <UsageCount Value="20"/>
+      </Unit2>
+      <Unit3>
+        <Filename Value="src/TestLibMath.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="394"/>
+        <CursorPos X="5" Y="426"/>
+        <UsageCount Value="20"/>
+      </Unit3>
+      <Unit4>
+        <Filename Value="src/TestLibComplex.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos Y="20"/>
+        <UsageCount Value="20"/>
+      </Unit4>
+      <Unit5>
+        <Filename Value="src/TestLibStat.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="155"/>
+        <CursorPos X="5" Y="211"/>
+        <UsageCount Value="20"/>
+      </Unit5>
+      <Unit6>
+        <Filename Value="src/TestLibSystem.pas"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="20"/>
+      </Unit6>
+      <Unit7>
+        <Filename Value="../../src/lib/eLibCore.pas"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="2463"/>
+        <CursorPos Y="2484"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+      </Unit7>
+      <Unit8>
+        <Filename Value="../../src/lib/eLibHashList.pas"/>
+        <EditorIndex Value="7"/>
+        <TopLine Value="787"/>
+        <CursorPos Y="819"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+      </Unit8>
+      <Unit9>
+        <Filename Value="../../src/lib/eLibComplex.pas"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="1293"/>
+        <CursorPos X="5" Y="1325"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+      </Unit9>
+      <Unit10>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="4"/>
+        <TopLine Value="2284"/>
+        <CursorPos X="5" Y="2865"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+      </Unit10>
+      <Unit11>
+        <Filename Value="../../src/lib/eLibStat.pas"/>
+        <EditorIndex Value="5"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+      </Unit11>
+      <Unit12>
+        <Filename Value="../../src/lib/eLibSystem.pas"/>
+        <EditorIndex Value="6"/>
+        <TopLine Value="19"/>
+        <CursorPos X="3" Y="19"/>
+        <UsageCount Value="11"/>
+        <Loaded Value="True"/>
+      </Unit12>
+      <Unit13>
+        <Filename Value="lib/TestLibComplex.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="1"/>
+        <CursorPos X="20" Y="20"/>
+        <UsageCount Value="22"/>
+        <Loaded Value="True"/>
+      </Unit13>
+      <Unit14>
+        <Filename Value="lib/TestLibCore.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="22"/>
+      </Unit14>
+      <Unit15>
+        <Filename Value="lib/TestLibHashList.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="22"/>
+      </Unit15>
+      <Unit16>
+        <Filename Value="lib/TestLibMath.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="22"/>
+      </Unit16>
+      <Unit17>
+        <Filename Value="lib/TestLibStat.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="22"/>
+      </Unit17>
+      <Unit18>
+        <Filename Value="lib/TestLibSystem.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="-1"/>
+        <WindowIndex Value="-1"/>
+        <TopLine Value="-1"/>
+        <CursorPos X="-1" Y="-1"/>
+        <UsageCount Value="22"/>
+      </Unit18>
+    </Units>
+    <JumpHistory Count="30" HistoryIndex="29">
+      <Position1>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1468" Column="12" TopLine="1441"/>
+      </Position1>
+      <Position2>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1485" Column="11" TopLine="1459"/>
+      </Position2>
+      <Position3>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1486" Column="10" TopLine="1460"/>
+      </Position3>
+      <Position4>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1513" Column="13" TopLine="1486"/>
+      </Position4>
+      <Position5>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1514" Column="12" TopLine="1487"/>
+      </Position5>
+      <Position6>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1531" Column="11" TopLine="1505"/>
+      </Position6>
+      <Position7>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1532" Column="10" TopLine="1506"/>
+      </Position7>
+      <Position8>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1568" Column="14" TopLine="1541"/>
+      </Position8>
+      <Position9>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1580" Column="13" TopLine="1553"/>
+      </Position9>
+      <Position10>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1585" Column="8" TopLine="1558"/>
+      </Position10>
+      <Position11>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1680" Column="20" TopLine="1669"/>
+      </Position11>
+      <Position12>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1748" Column="19" TopLine="1727"/>
+      </Position12>
+      <Position13>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1720" Column="3" TopLine="1703"/>
+      </Position13>
+      <Position14>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1745" Column="7" TopLine="1732"/>
+      </Position14>
+      <Position15>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1719" Column="6" TopLine="1702"/>
+      </Position15>
+      <Position16>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1748" Column="9" TopLine="1727"/>
+      </Position16>
+      <Position17>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1719" Column="3" TopLine="1702"/>
+      </Position17>
+      <Position18>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1761" Column="12" TopLine="1750"/>
+      </Position18>
+      <Position19>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1719" Column="9" TopLine="1702"/>
+      </Position19>
+      <Position20>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1761" Column="12" TopLine="1751"/>
+      </Position20>
+      <Position21>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1618" Column="49" TopLine="1600"/>
+      </Position21>
+      <Position22>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="306" Column="42" TopLine="290"/>
+      </Position22>
+      <Position23>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1745" Column="86" TopLine="1724"/>
+      </Position23>
+      <Position24>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="2501" Column="48" TopLine="2489"/>
+      </Position24>
+      <Position25>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+      </Position25>
+      <Position26>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="32" Column="24" TopLine="5"/>
+      </Position26>
+      <Position27>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1713" Column="18" TopLine="1687"/>
+      </Position27>
+      <Position28>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="1782" Column="18" TopLine="1756"/>
+      </Position28>
+      <Position29>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+      </Position29>
+      <Position30>
+        <Filename Value="../../src/lib/eLibMath.pas"/>
+        <Caret Line="34" Column="24" TopLine="5"/>
+      </Position30>
+    </JumpHistory>
+    <RunParams>
+      <FormatVersion Value="2"/>
+      <Modes ActiveMode=""/>
+    </RunParams>
+  </ProjectSession>
+</CONFIG>
